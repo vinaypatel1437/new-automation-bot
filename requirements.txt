@@ -1,0 +1,6 @@
+yfinance
+pandas
+xgboost
+pyyaml
+joblib
+requests

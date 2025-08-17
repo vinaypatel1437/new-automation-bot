@@ -1,0 +1,45 @@
+exchange: binance
+symbol: "DOGE/USDT"
+
+# Data
+max_candles_per_tf: 5000
+timeframes: ["1m", "5m", "15m", "30m", "1h"]
+
+# Training - tuned for higher precision via better calibration & generalization
+train:
+  test_size_days: 10
+  validation_days: 7
+  random_state: 42
+  n_estimators: 800
+  learning_rate: 0.03
+  max_depth: 6
+  subsample: 0.85
+  colsample_bytree: 0.85
+
+# Alerts - high confidence only
+alerts:
+  enable_telegram: true
+  telegram_bot_token: "TELEGRAM_BOT_TOKEN"
+  telegram_chat_id: "TELEGRAM_CHAT_ID"
+
+  enable_slack: false
+  slack_bot_token: ""
+  slack_channel: ""
+
+  enable_email: false
+  email_user: ""
+  email_app_password: ""
+  email_to: ""
+
+  prob_threshold_green: 0.75
+  prob_threshold_red: 0.75
+  always_send_summary: false   # only send if above threshold
+
+# Paths
+paths:
+  data_dir: "./data"
+  models_dir: "./models"
+  logs_dir: "./logs"
+
+# Logging
+log_level: "INFO"
